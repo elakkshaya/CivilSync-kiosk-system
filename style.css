@@ -1,0 +1,45 @@
+body{
+    font-family:Segoe UI;
+    background:#f3f4f6;
+}
+
+.tri-top{
+    height:5px;
+    background:#ff9933;
+}
+
+.tri-bottom{
+    height:5px;
+    background:#138808;
+}
+
+.card{
+    background:white;
+    border:1px solid #d1d5db;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+.loader{
+    border:6px solid #eee;
+    border-top:6px solid #ff9933;
+    border-radius:50%;
+    width:70px;
+    height:70px;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+.bar{
+    height:10px;
+    background:#2563eb;
+}

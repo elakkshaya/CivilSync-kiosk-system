@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bharat Unified Civic Services</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="tri-top"></div>
+
+<div class="bg-white shadow px-8 py-4 flex justify-between">
+<div>
+<div class="text-xl font-semibold">🇮🇳 Bharat Unified Civic Services Portal</div>
+<div class="text-sm text-gray-500">Government of India | Digital Citizen Infrastructure</div>
+</div>
+<div class="text-sm text-gray-600">Helpline: 1800-121-2026</div>
+</div>
+
+<div class="tri-bottom"></div>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="active flex justify-center items-center h-[80vh]">
+<div class="card p-8 w-96 shadow">
+<h2 class="font-semibold text-lg mb-4">Citizen Login</h2>
+
+<div class="flex">
+<span class="border px-3 py-2 bg-gray-100">+91</span>
+<input maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" class="border p-2 w-full" placeholder="Enter Mobile Number">
+</div>
+
+<button onclick="goOTP()" class="bg-orange-500 text-white w-full mt-4 py-2">Send OTP</button>
+</div>
+</div>
+
+<!-- OTP PAGE -->
+<div id="otp" class="page flex justify-center items-center h-[80vh]">
+<div class="card p-8 w-96 shadow">
+<h2 class="font-semibold text-lg mb-4">OTP Verification</h2>
+<div class="flex gap-2 justify-center">
+<input maxlength="1" class="border p-3 w-12 text-center">
+<input maxlength="1" class="border p-3 w-12 text-center">
+<input maxlength="1" class="border p-3 w-12 text-center">
+<input maxlength="1" class="border p-3 w-12 text-center">
+</div>
+<button onclick="openDashboard()" class="bg-green-600 text-white w-full mt-4 py-2">Verify</button>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page p-10">
+<h2 class="text-xl font-semibold mb-6">Service Dashboard</h2>
+
+<div class="grid grid-cols-3 gap-6">
+<div class="card p-6 shadow">
+<h3 class="font-semibold">⚡ Electricity</h3>
+<p class="text-sm mt-2 text-gray-500">Bills, Analytics, Complaints</p>
+<button onclick="openElectricity()" class="bg-blue-600 text-white w-full mt-4 py-2">Open</button>
+</div>
+
+<div class="card p-6 shadow">
+<h3 class="font-semibold">🔥 LPG Gas</h3>
+<p class="text-sm mt-2 text-gray-500">Booking & Usage</p>
+<button onclick="openGas()" class="bg-blue-600 text-white w-full mt-4 py-2">Open</button>
+</div>
+
+<div class="card p-6 shadow">
+<h3 class="font-semibold">🏛️ Municipal Taxes</h3>
+<p class="text-sm mt-2 text-gray-500">Property & Water Charges</p>
+<button onclick="openTax()" class="bg-blue-600 text-white w-full mt-4 py-2">Open</button>
+</div>
+</div>
+</div>
+
+<!-- ELECTRICITY HOME -->
+<div id="electricityHome" class="page p-10">
+<h2 class="text-xl font-semibold">⚡ Electricity Services</h2>
+
+<div class="grid grid-cols-2 gap-6 mt-6">
+<div class="card p-6">
+<h3 class="font-semibold">Billing</h3>
+<button onclick="billSummary()" class="bg-orange-500 text-white px-6 py-2 mt-4">Proceed</button>
+</div>
+
+<div class="card p-6">
+<h3 class="font-semibold">Raise Complaint</h3>
+<button onclick="complaintStep1()" class="bg-red-500 text-white px-6 py-2 mt-4">Proceed</button>
+</div>
+</div>
+
+<button onclick="backDashboard()" class="mt-6 underline text-sm">Back</button>
+</div>
+
+<!-- BILL SUMMARY -->
+<div id="billSummary" class="page p-10">
+<h2 class="text-xl font-semibold">Current Bill Overview</h2>
+
+<div class="card p-6 mt-4">
+<p>Billing Cycle: 01 Mar - 31 Mar 2026</p>
+<p>Units Consumed: 312 kWh</p>
+<p>Due Date: 12 Apr 2026</p>
+<p>Meter Status: Normal</p>
+
+<button onclick="billDetails()" class="bg-blue-600 text-white mt-4 px-6 py-2">Next →</button>
+</div>
+
+<button onclick="openElectricity()" class="mt-4 underline text-sm">Back</button>
+</div>
+
+<!-- BILL DETAILS -->
+<div id="billDetails" class="page p-10">
+<h2 class="text-xl font-semibold">Bill Breakdown & Analytics</h2>
+
+<div class="card p-6 mt-4">
+<table class="w-full text-sm">
+<tr><td>Energy Charge</td><td>₹1840</td></tr>
+<tr><td>Fixed Charge</td><td>₹120</td></tr>
+<tr><td>Fuel Surcharge</td><td>₹60</td></tr>
+<tr><td>Tax</td><td>₹160</td></tr>
+<tr class="font-semibold"><td>Total</td><td>₹2180</td></tr>
+</table>
+
+<h3 class="mt-6 font-semibold">6 Month Usage</h3>
+
+<button onclick="paymentPage()" class="bg-green-600 text-white mt-6 px-6 py-2">Proceed to Payment</button>
+<button onclick="billSummary()" class="mt-4 underline text-sm">Back</button>
+</div>
+</div>
+
+<!-- PROCESSING -->
+<div id="processing" class="page flex flex-col justify-center items-center h-[80vh]">
+<div class="loader"></div>
+<p class="mt-4 font-semibold">Processing Transaction...</p>
+</div>
+
+<!-- RECEIPT -->
+<div id="receipt" class="page p-10">
+<h2 class="text-xl font-semibold text-green-600">Payment Successful ✅</h2>
+<p class="mt-4">Transaction ID: TXN9845632</p>
+<p>Amount Paid: ₹2180</p>
+<button onclick="openDashboard()" class="mt-6 underline text-sm">Back to Dashboard</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
